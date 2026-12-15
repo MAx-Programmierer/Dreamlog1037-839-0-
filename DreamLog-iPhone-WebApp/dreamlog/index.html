@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b14">
+<meta name="description" content="Dein privates Journal für Träume und luzide Träume.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>DreamLog</title>
+<style>
+:root{color-scheme:dark;--bg:#090b14;--panel:#121625;--panel2:#191f31;--line:#293149;--text:#f2f4ff;--muted:#9aa4bd;--accent:#a78bfa;--accent2:#7c6ce5;--good:#65d6b0;--danger:#ff7f91;--radius:19px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#242047 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:0 0 calc(92px + env(safe-area-inset-bottom))}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{padding:calc(18px + env(safe-area-inset-top)) 20px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;background:#090b14df;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff0c}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:39px;height:39px;border-radius:14px;background:linear-gradient(145deg,#b49bff,#6351bd);display:grid;place-items:center;font-size:21px;box-shadow:0 5px 24px #8b70ff45}.brand h1{font-size:20px;letter-spacing:-.6px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.6px}
+main{max-width:760px;margin:auto;padding:20px 16px}.eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+h2{font-size:25px;line-height:1.2;letter-spacing:-.8px;margin:5px 0 7px}.sub{color:var(--muted);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat,.panel,.entry{background:linear-gradient(150deg,#171d2d,#101523);border:1px solid var(--line);border-radius:var(--radius)}
+.stat{padding:14px 12px}.stat strong{font-size:25px;display:block;letter-spacing:-1px}.stat span{font-size:11px;color:var(--muted)}
+.panel{padding:17px;margin:14px 0}.panel h3{margin:0 0 13px;font-size:15px}
+.primary,.secondary,.danger{border:0;border-radius:13px;padding:12px 16px;font-weight:650}.primary{background:linear-gradient(135deg,#a78bfa,#7968df);color:white;box-shadow:0 7px 22px #8c70ef30}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#3a1c2a;color:#ffb1bd}
+.wide{width:100%}.row{display:flex;gap:9px;align-items:center}.between{justify-content:space-between}.muted{color:var(--muted)}.small{font-size:12px}
+.field{margin:13px 0}.field label{display:block;color:#c5cbe0;font-size:12px;font-weight:650;margin-bottom:6px}.field input,.field textarea,.field select,.search{width:100%;border:1px solid var(--line);background:#0d1220;color:var(--text);border-radius:12px;padding:12px;outline:none}.field textarea{min-height:110px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#111727;color:#cbd1e5;padding:7px 11px;border-radius:99px;font-size:12px}.chip.active{border-color:var(--accent);background:#322956;color:#e6ddff}
+input[type=range]{accent-color:var(--accent);width:100%}.rangeval{color:var(--accent);font-weight:700}
+.entry{padding:15px;margin:10px 0}.entry h3{margin:4px 0;font-size:16px}.entry p{margin:5px 0;color:var(--muted);font-size:13px}.entry .meta{font-size:11px;color:var(--muted)}.pill{font-size:10px;border-radius:99px;padding:4px 8px;background:#28213f;color:#d4c5ff}.pill.green{background:#14352f;color:#8ce5c8}.pill.gray{background:#252b3a;color:#c1c8d8}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;background:#0b0e18ed;backdrop-filter:blur(20px);border-top:1px solid var(--line)}
+.navinner{width:min(760px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.navbtn{border:0;background:transparent;color:var(--muted);padding:7px 4px;border-radius:12px;font-size:11px}.navbtn b{display:block;font-size:19px;font-weight:500}.navbtn.active{color:#d8ccff;background:#27213d}
+.hidden{display:none!important}.empty{text-align:center;padding:35px 18px;color:var(--muted)}.empty .moon{font-size:36px;margin-bottom:8px}
+.toolbar{display:flex;gap:8px;align-items:center;margin:15px 0}.toolbar .search{flex:1;min-width:0}.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#292342;border:1px solid #64549b;padding:10px 16px;border-radius:99px;z-index:20;box-shadow:0 8px 30px #0008;font-size:13px}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+@media(min-width:600px){main{padding:28px 22px}.cards{gap:14px}.stat{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">☾</div><div><h1>DreamLog</h1><small>YOUR DREAM SPACE</small></div></div><div class="muted small" id="today"></div></header>
+<main>
+<section id="home">
+<div class="eyebrow">Dein Traumarchiv</div><h2>Guten Morgen.<br>Was ist dir geblieben?</h2><p class="sub">Halte deine Erinnerungen fest, bevor sie verblassen.</p>
+<button class="primary wide" onclick="newEntry()">＋ Traum dokumentieren</button>
+<div class="cards">
+<div class="stat"><strong id="total">0</strong><span>Träume gesamt</span></div>
+<div class="stat"><strong id="lucid">0</strong><span>Luzide Träume</span></div>
+<div class="stat"><strong id="rate">0%</strong><span>Luzid-Anteil</span></div>
+</div>
+<div class="panel"><div class="row between"><h3>Zuletzt festgehalten</h3><button class="secondary small" onclick="showPage('journal')">Alle ansehen</button></div><div id="recent"></div></div>
+<div class="panel"><h3>Dein Traum-Reminder</h3><p class="muted small">Direkt nach dem Aufwachen zuerst Stichworte notieren: Ort, Personen, Gefühl und ungewöhnliche Ereignisse. Details kannst du später ergänzen.</p></div>
+</section>
+<section id="journal" class="hidden">
+<div class="eyebrow">Deine Erinnerungen</div><h2>Traumarchiv</h2><p class="sub">Durchsuche und bearbeite deine Aufzeichnungen.</p>
+<div class="toolbar"><input class="search" id="search" placeholder="Träume durchsuchen…" oninput="renderJournal()"><select id="filter" class="search" style="max-width:130px" onchange="renderJournal()"><option value="all">Alle</option><option value="lucid">Luzid</option><option value="normal">Normal</option><option value="false">Falsches Erwachen</option></select></div>
+<div id="entries"></div>
+</section>
+<section id="stats" class="hidden">
+<div class="eyebrow">Muster erkennen</div><h2>Deine Entwicklung</h2><p class="sub">Eine Übersicht über deine Traumaufzeichnungen.</p>
+<div class="cards"><div class="stat"><strong id="sTotal">0</strong><span>Einträge</span></div><div class="stat"><strong id="sLucid">0</strong><span>Luzid</span></div><div class="stat"><strong id="avg">–</strong><span>Ø Klarheit</span></div></div>
+<div class="panel"><h3>Traumtypen</h3><div id="typeStats" class="small muted"></div></div>
+<div class="panel"><h3>Häufige Traumzeichen</h3><div id="signStats" class="chips"></div></div>
+<div class="panel"><h3>Datensicherung</h3><p class="muted small">Deine Einträge bleiben in diesem Browser auf diesem Gerät. Exportiere regelmäßig eine Sicherung.</p><div class="row"><button class="secondary" onclick="exportData()">↓ Exportieren</button><button class="secondary" onclick="document.getElementById('importFile').click()">↑ Importieren</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div><p class="muted small" style="margin-top:12px">Es wird kein Konto und kein Server verwendet. Beim Löschen der Browserdaten können Einträge verloren gehen.</p></div>
+</section>
+<section id="editor" class="hidden">
+<div class="row between"><button class="secondary" onclick="showPage('journal')">← Zurück</button><span class="eyebrow" id="editorLabel">NEUER EINTRAG</span></div>
+<h2 style="margin-top:18px">Traum festhalten</h2><p class="sub">Auch Fragmente sind wertvoll. Schreib alles auf, woran du dich erinnerst.</p>
+<form id="dreamForm" onsubmit="saveEntry(event)">
+<div class="field"><label for="title">Titel</label><input id="title" placeholder="z. B. Das Resort am Meer"></div>
+<div class="grid2"><div class="field"><label for="date">Datum</label><input type="date" id="date" required></div><div class="field"><label for="time">Aufgewacht um</label><input type="time" id="time"></div></div>
+<div class="field"><label>Traumtyp</label><div class="chips" id="typeChips"><button type="button" class="chip active" data-value="lucid" onclick="chooseType(this)">Luzid</button><button type="button" class="chip" data-value="normal" onclick="chooseType(this)">Normal</button><button type="button" class="chip" data-value="false" onclick="chooseType(this)">Falsches Erwachen</button></div></div>
+<div class="field"><label for="clarity">Klarheit <span class="rangeval" id="clarityVal">7/10</span></label><input type="range" min="1" max="10" value="7" id="clarity" oninput="clarityVal.textContent=this.value+'/10'"></div>
+<div class="field"><label for="control">Traumkontrolle <span class="rangeval" id="controlVal">5/10</span></label><input type="range" min="1" max="10" value="5" id="control" oninput="controlVal.textContent=this.value+'/10'"></div>
+<div class="field"><label for="reality">Realitätsgefühl</label><select id="reality"><option value="Sehr realistisch">Sehr realistisch</option><option value="Eher realistisch" selected>Eher realistisch</option><option value="Teilweise unrealistisch">Teilweise unrealistisch</option><option value="Sehr surreal">Sehr surreal</option></select></div>
+<div class="field"><label for="story">Traumerinnerung</label><textarea id="story" placeholder="Was ist passiert? Wo warst du? Wer war dabei? Was konntest du bewusst steuern?"></textarea></div>
+<div class="field"><label for="emotions">Gefühle</label><input id="emotions" placeholder="z. B. Freude, Neugier, Angst"></div>
+<div class="field"><label for="signs">Traumzeichen / wiederkehrende Motive</label><input id="signs" placeholder="Komma-getrennt, z. B. Hotel, Wasser, Schule"></div>
+<div class="field"><label for="technique">Technik / Auslöser</label><select id="technique"><option value="">Keine Angabe</option><option>Spontan luzid geworden</option><option>Reality Check</option><option>MILD</option><option>WBTB</option><option>WILD</option><option>Traumzeichen erkannt</option><option>Unbekannt</option></select></div>
+<div class="field"><label for="notes">Zusätzliche Notizen</label><textarea id="notes" placeholder="Schlafqualität, Besonderheiten, Erkenntnisse …" style="min-height:75px"></textarea></div>
+<div class="row"><button class="primary" type="submit" style="flex:1">Eintrag speichern</button><button class="secondary hidden" type="button" id="deleteBtn" onclick="deleteCurrent()">Löschen</button></div>
+</form>
+</section>
+</main>
+<nav><div class="navinner"><button class="navbtn active" data-page="home" onclick="showPage('home')"><b>⌂</b>Übersicht</button><button class="navbtn" data-page="journal" onclick="showPage('journal')"><b>▤</b>Journal</button><button class="navbtn" data-page="stats" onclick="showPage('stats')"><b>✧</b>Statistik</button></div></nav>
+<div id="toast" class="toast hidden"></div>
+<script>
+const KEY='dreamlog_entries_v1';let entries=load();let currentId=null;let selectedType='lucid';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(entries))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2300)}
+function dateLabel(d){if(!d)return '';return new Date(d+'T12:00:00').toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'})}
+function typeName(t){return t==='lucid'?'Luzid':t==='false'?'Falsches Erwachen':'Normal'}
+function card(e){let pill=e.type==='lucid'?'green':e.type==='false'?'':'gray';return `<article class="entry"><div class="row between"><span class="meta">${dateLabel(e.date)}${e.time?' · '+esc(e.time):''}</span><span class="pill ${pill}">${typeName(e.type)}</span></div><h3>${esc(e.title||'Traum ohne Titel')}</h3><p>${esc((e.story||'Keine Beschreibung').slice(0,150))}${(e.story||'').length>150?'…':''}</p><div class="row between" style="margin-top:12px"><span class="meta">Klarheit ${e.clarity}/10 · Kontrolle ${e.control}/10</span><button class="secondary small" onclick="editEntry('${e.id}')">Öffnen ↗</button></div></article>`}
+function renderHome(){document.getElementById('total').textContent=entries.length;let n=entries.filter(e=>e.type==='lucid').length;document.getElementById('lucid').textContent=n;document.getElementById('rate').textContent=entries.length?Math.round(n/entries.length*100)+'%':'0%';let recent=[...entries].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,2);document.getElementById('recent').innerHTML=recent.length?recent.map(card).join(''):'<div class="empty"><div class="moon">☾</div>Noch keine Träume gespeichert.<br><span class="small">Dein erstes Traumerlebnis beginnt hier.</span></div>'}
+function renderJournal(){let q=(document.getElementById('search')?.value||'').toLowerCase(),f=document.getElementById('filter')?.value||'all';let list=[...entries].filter(e=>(f==='all'||e.type===f)&&JSON.stringify(e).toLowerCase().includes(q)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));document.getElementById('entries').innerHTML=list.length?list.map(card).join(''):'<div class="empty"><div class="moon">☾</div>Keine passenden Einträge gefunden.</div>'}
+function renderStats(){let n=entries.length,l=entries.filter(e=>e.type==='lucid').length;document.getElementById('sTotal').textContent=n;document.getElementById('sLucid').textContent=l;let vals=entries.map(e=>Number(e.clarity)).filter(Number.isFinite);document.getElementById('avg').textContent=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)+'/10':'–';document.getElementById('typeStats').innerHTML=['lucid','normal','false'].map(t=>`${typeName(t)}: <b style="color:#eee">${entries.filter(e=>e.type===t).length}</b>`).join('<br><br>');let counts={};entries.forEach(e=>(e.signs||'').split(',').map(s=>s.trim()).filter(Boolean).forEach(s=>counts[s]=(counts[s]||0)+1));let sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,12);document.getElementById('signStats').innerHTML=sorted.length?sorted.map(([s,c])=>`<span class="chip">${esc(s)} · ${c}</span>`).join(''):'<span class="muted small">Noch keine Traumzeichen erfasst.</span>'}
+function refresh(){renderHome();renderJournal();renderStats()}
+function showPage(p){['home','journal','stats','editor'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==p));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='home')renderHome();if(p==='journal')renderJournal();if(p==='stats')renderStats();window.scrollTo(0,0)}
+function newEntry(){currentId=null;document.getElementById('dreamForm').reset();document.getElementById('date').value=new Date().toISOString().slice(0,10);document.getElementById('clarity').value=7;document.getElementById('control').value=5;document.getElementById('clarityVal').textContent='7/10';document.getElementById('controlVal').textContent='5/10';document.getElementById('editorLabel').textContent='NEUER EINTRAG';document.getElementById('deleteBtn').classList.add('hidden');chooseType(document.querySelector('[data-value="lucid"]'));showPage('editor')}
+function chooseType(btn){document.querySelectorAll('#typeChips .chip').forEach(x=>x.classList.toggle('active',x===btn));selectedType=btn.dataset.value}
+function editEntry(id){let e=entries.find(x=>x.id===id);if(!e)return;currentId=id;['title','date','time','clarity','control','reality','story','emotions','signs','technique','notes'].forEach(k=>document.getElementById(k).value=e[k]??'');document.getElementById('clarityVal').textContent=e.clarity+'/10';document.getElementById('controlVal').textContent=e.control+'/10';chooseType(document.querySelector(`[data-value="${e.type}"]`));document.getElementById('editorLabel').textContent='EINTRAG BEARBEITEN';document.getElementById('deleteBtn').classList.remove('hidden');showPage('editor')}
+function saveEntry(ev){ev.preventDefault();let e={};['title','date','time','clarity','control','reality','story','emotions','signs','technique','notes'].forEach(k=>e[k]=document.getElementById(k).value);e.clarity=Number(e.clarity);e.control=Number(e.control);e.type=selectedType;e.id=currentId||('d'+Date.now()+Math.random().toString(16).slice(2,7));if(currentId)entries=entries.map(x=>x.id===currentId?e:x);else entries.push(e);persist();refresh();showPage('journal');toast('Traum gespeichert')}
+function deleteCurrent(){if(!currentId||!confirm('Diesen Traum wirklich löschen?'))return;entries=entries.filter(e=>e.id!==currentId);persist();refresh();showPage('journal');toast('Eintrag gelöscht')}
+function exportData(){let blob=new Blob([JSON.stringify({app:'DreamLog',version:1,exportedAt:new Date().toISOString(),entries},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dreamlog-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exportiert')}
+function importData(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result),arr=Array.isArray(x)?x:x.entries;if(!Array.isArray(arr))throw Error();if(!confirm('Importierte Einträge zu deinen bestehenden Einträgen hinzufügen?'))return;let ids=new Set(entries.map(e=>e.id));arr.forEach(e=>{if(e&&typeof e==='object'){if(!e.id||ids.has(e.id))e.id='imp'+Date.now()+Math.random().toString(16).slice(2);entries.push(e)}});persist();refresh();toast('Import abgeschlossen')}catch(e){alert('Die Datei konnte nicht gelesen werden. Bitte ein DreamLog-JSON-Backup wählen.')}};r.readAsText(f);ev.target.value=''}
+document.getElementById('today').textContent=new Date().toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'short'});refresh();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
